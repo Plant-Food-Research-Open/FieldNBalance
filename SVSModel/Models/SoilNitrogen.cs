@@ -102,6 +102,9 @@ namespace SVSModel.Models
                                                dExportN: thisSim.ExportN[d],
                                                dLostN: thisSim.NLost[d],
                                                dFertiliserN: thisSim.ResetDeltaN[d] );
+                
+                //Constrain soil N so it does not go negative
+                thisSim.SoilN[d] = Math.Max(thisSim.SoilN[d], 0);
             }
 
         }
